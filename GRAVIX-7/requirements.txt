@@ -1,0 +1,73 @@
+# ==============================================================================
+# GRAVIX-7 — Cross-Platform Requirements (macOS & Windows 10/11)
+# ==============================================================================
+#
+# RECOMMENDED PYTHON VERSION:
+#   - Windows: Python 3.11 or 3.12 (best wheel support for mediapipe!)
+#   - macOS:   Python 3.10 - 3.14 (uses native Apple Vision for hand tracking)
+#
+# HOW TO INSTALL ALL DEPENDENCIES:
+#   macOS:
+#     python3 -m pip install --upgrade pip
+#     python3 -m pip install -r requirements.txt
+#
+#   Windows (PowerShell / CMD):
+#     python -m pip install --upgrade pip
+#     python -m pip install -r requirements.txt
+#
+# HOW TO VERIFY SETUP:
+#   macOS:    python3 main.py --check
+#   Windows:  python main.py --check
+#
+# HOW TO RUN GRAVIX-7:
+#   macOS:    python3 main.py
+#   Windows:  python main.py
+#
+# PLATFORM COMPATIBILITY NOTES:
+#   Works on BOTH Windows 10/11 & macOS:
+#     - Live 1080p black hole HUD & Eclipse / Solar themes
+#     - Streaming Gemini / OpenAI-compatible / Ollama / Offline AI chat
+#     - Independent glowing AI cursor + Vision-guided browser control
+#     - Offline metallic voice DSP + barge-in speech interrupt
+#     - Dual-hand zoom & right-to-left speed tracking
+#       (Apple Vision on macOS, MediaPipe on Windows)
+#     - Mic voice input via sounddevice (no PyAudio needed!)
+#     - Multi-device naming, Android ADB Wi-Fi, and 1-tap ntfy iPhone alerts
+#     - Default browser detection, volume/mute, active window, lock screen
+#
+#   macOS-only feature:
+#     - Apple "iPhone Mirroring" (built into macOS only)
+#
+# OPTIONAL EXTRAS:
+#   Android phone over Wi-Fi (ADB):
+#     macOS:    brew install --cask android-platform-tools
+#     Windows:  winget install Google.PlatformTools
+#               (or download "SDK Platform Tools" from developer.android.com)
+#
+#   Build standalone app (.app / .exe):
+#     macOS:    python3 -m pip install pyinstaller && python3 packaging/build.py
+#     Windows:  python -m pip install pyinstaller && python packaging/build.py
+#
+#   Optional PyAudio mic backend (NOT required — sounddevice already works):
+#     macOS:    brew install portaudio && python3 -m pip install PyAudio
+#     Windows:  python -m pip install PyAudio
+# ==============================================================================
+
+PyQt6>=6.6.0
+numpy>=1.26.0
+scipy>=1.11.0
+opencv-python>=4.9.0
+mediapipe>=0.10.20; platform_system != "Darwin"
+pyobjc-framework-Vision>=10.0; platform_system == "Darwin"
+pyobjc-framework-AVFoundation>=10.0; platform_system == "Darwin"
+sounddevice>=0.4.6
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+psutil>=5.9.0
+mss>=9.0.0
+Send2Trash>=1.8.2
+PyAutoGUI>=0.9.54
+beautifulsoup4>=4.12.0
+google-genai>=1.0.0
+openai>=1.40.0
+pywin32>=306; platform_system == "Windows"

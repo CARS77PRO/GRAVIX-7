@@ -1,0 +1,198 @@
+================================================================================
+  GRAVIX-7 — COMPLETE DEVICE CONNECTION GUIDE (iPhone & Android)
+================================================================================
+
+This guide walks you step-by-step through connecting your iPhone or Android
+phone to GRAVIX-7 safely. GRAVIX-7 NEVER accesses random devices on your Wi-Fi
+and NEVER bypasses a phone PIN, pattern, passcode, or Face ID / fingerprint lock.
+
+--------------------------------------------------------------------------------
+STEP 0: TURN ON THE PERMISSION IN GRAVIX-7 (DO THIS FIRST)
+--------------------------------------------------------------------------------
+1. Launch GRAVIX-7 in VS Code (press F5 or run: python3 main.py).
+2. Click the Permissions icon (◎) in the top-right corner of the HUD.
+3. Under CAPABILITY TOGGLES, check:
+      [x] Paired Phone & Devices (HIGH)
+4. Click Settings (⚙) in the top-right corner, then open the "Devices" tab.
+
+
+--------------------------------------------------------------------------------
+OPTION A: CONNECT AN iPHONE (1-TAP NOTIFICATIONS via free "ntfy" app)
+--------------------------------------------------------------------------------
+Best for: Saying "open YouTube on My iPhone" and tapping once on your iPhone
+to jump straight into YouTube, Instagram, Spotify, Gmail, Maps, or any website.
+
+NOTE: Apple blocks apps from silently opening apps or unlocking Face ID/passcode
+over Wi-Fi. With ntfy, GRAVIX-7 sends a private 1-tap notification to your phone.
+
+On your iPhone:
+1. Open the App Store and install the free app:  ntfy  (by Philipp Heckel).
+2. Open ntfy and allow Notifications when asked.
+3. Tap the "+" button to subscribe to a topic.
+4. Choose a LONG, PRIVATE, UNIQUE topic name that nobody else could guess.
+   Example:   gravix-yourname-739218
+   (Do NOT use short names like "phone" or "youtube" — topics are shared.)
+5. Tap "Subscribe".
+
+On your Mac / PC in GRAVIX-7:
+6. Go to Settings (⚙) -> Devices.
+7. Set Device Type:      iPhone (1-tap ntfy notification)
+8. Set Device Name:      My iPhone   (or any unique name you like)
+9. Set Topic / IP:Port:  gravix-yourname-739218   (exact same topic from step 4)
+10. Click "+ Add Device".
+
+What to do next (Test it!):
+- In GRAVIX-7, type or say:
+     open YouTube on My iPhone
+- A notification arrives on your iPhone saying "Tap to open YouTube".
+- Tap the notification -> YouTube opens right away!
+
+Other commands to try:
+- open Instagram on My iPhone
+- open Spotify on My iPhone
+- send github.com to My iPhone
+- list my devices
+
+
+--------------------------------------------------------------------------------
+OPTION B: CONNECT AN iPHONE (APPLE "iPhone Mirroring" — macOS ONLY)
+--------------------------------------------------------------------------------
+Best for: Seeing and controlling your iPhone screen directly on your Mac
+(including clicking apps with your mouse or GRAVIX-7 Pilot Mode!).
+
+One-time setup on your Mac:
+1. Make sure your Mac and iPhone use the SAME Apple ID, with Wi-Fi + Bluetooth ON.
+2. Open Spotlight (Cmd + Space), type "iPhone Mirroring", and press Enter.
+3. Follow the on-screen prompts to pair your iPhone and enter your iPhone passcode.
+
+In GRAVIX-7:
+4. Go to Settings (⚙) -> Devices.
+5. Set Device Type:      iPhone Mirroring (built-in macOS)
+6. Set Device Name:      iPhone Mirror   (or e.g. "Manish iPhone Mirror")
+7. Leave Topic / IP:Port blank.
+8. Click "+ Add Device".
+
+What to do next (Test it!):
+- In GRAVIX-7, type or say:
+     open iPhone Mirroring
+- Your iPhone screen appears wirelessly right on your Mac.
+- You can unlock/view it on your Mac and click YouTube (or use Pilot Mode!).
+
+
+--------------------------------------------------------------------------------
+OPTION C: CONNECT AN ANDROID PHONE (OVER THE SAME Wi-Fi via ADB)
+--------------------------------------------------------------------------------
+Best for: Directly launching apps, opening URLs, waking/locking the screen, and
+controlling media/volume on your Android phone over the same Wi-Fi network.
+
+Step 1 — Install ADB on your computer (one time only):
+  On macOS (Terminal):
+      brew install --cask android-platform-tools
+  On Windows:
+      Download "SDK Platform Tools for Windows" from developer.android.com,
+      unzip it, and add the folder to your system PATH.
+  Verify installation:
+      adb version
+
+Step 2 — Enable Wireless Debugging on your Android phone:
+  1. Connect your Android phone to the SAME Wi-Fi network as your Mac/PC.
+  2. Open Settings -> About phone.
+  3. Tap "Build number" 7 times until you see "You are now a developer!".
+  4. Go back to Settings -> System (or Additional settings) -> Developer options.
+  5. Turn ON "Wireless debugging" and tap "Allow" for your Wi-Fi network.
+  6. Tap the text "Wireless debugging" to open its screen.
+
+Step 3 — Pair your phone with GRAVIX-7 (one time per phone):
+  1. On the Wireless debugging screen, note the MAIN IP address & Port shown
+     at the top (example: 192.168.1.42:41235).
+  2. Tap "Pair device with pairing code".
+     Note the PAIRING IP:Port (different port! e.g. 192.168.1.42:37123)
+     AND the 6-digit pairing code (e.g. 482910).
+  3. In GRAVIX-7, say or type:
+        pair my phone at 192.168.1.42:37123 with code 482910
+     (If you already have another device saved, include a name:
+        pair my phone Work Android at 192.168.1.42:37123 with code 482910)
+  4. Click "Allow Once" on the approval popup.
+
+Step 4 — Connect your phone over Wi-Fi:
+  1. In GRAVIX-7, say or type (using the MAIN IP:Port from Step 3.1):
+        connect my phone at 192.168.1.42:41235
+  2. Click "Allow Once" on the approval popup.
+  3. Also save it under Settings (⚙) -> Devices so you can call it by name:
+        Device Type:      Android (paired ADB over Wi-Fi)
+        Device Name:      My Android   (or "Work Android", etc.)
+        Topic / IP:Port:  192.168.1.42:41235
+
+What to do next (Commands to try!):
+- list my devices
+- open YouTube on My Android
+- open Instagram on My Android
+- open github.com on My Android
+- wake my phone      (wakes screen; PIN/fingerprint must be entered on phone)
+- lock my phone
+- volume up on my phone
+- pause my phone
+
+Note: After restarting your phone, Android may assign a new port in Wireless
+debugging — just check the new IP:Port on the Wireless debugging screen and
+reconnect.
+
+
+--------------------------------------------------------------------------------
+ADDING MORE THAN 1 DEVICE (REQUIRED CUSTOM NAMES)
+--------------------------------------------------------------------------------
+Whenever you add a 2nd, 3rd, or additional device, GRAVIX-7 REQUIRES a unique
+name for each device so it always knows which phone you are talking about.
+
+Example setup:
+  Device 1:  Name = "My iPhone"      | Type = iPhone (1-tap ntfy)  | Topic = gravix-abc-9182
+  Device 2:  Name = "iPhone Mirror"  | Type = iPhone Mirroring     | (blank)
+  Device 3:  Name = "Work Android"   | Type = Android (ADB Wi-Fi)  | IP = 192.168.1.50:41235
+
+Now command each device individually:
+- open YouTube on My iPhone
+- open iPhone Mirroring
+- open YouTube on Work Android
+- list my devices
+
+To remove a device:
+- Go to Settings (⚙) -> Devices and click "Remove" next to the device.
+
+Where devices are saved on your computer:
+- macOS:    ~/Library/Application Support/GRAVIX-7/devices.json
+- Windows:  %APPDATA%\GRAVIX-7\devices.json
+(Saved strictly locally with restricted permissions — never uploaded anywhere.)
+
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+1. "Blocked because the 'devices' permission is OFF"
+   -> Open Permissions (◎) and check "Paired Phone & Devices".
+
+2. iPhone ntfy notification doesn't appear
+   -> Confirm the EXACT same topic name on both iPhone ntfy app and GRAVIX-7.
+   -> Make sure Notifications are enabled for ntfy in iPhone Settings.
+   -> Check that your Mac/PC has internet access.
+
+3. Android says "No authorized phone connected"
+   -> Make sure both Mac and phone are on the SAME Wi-Fi (not Guest Wi-Fi).
+   -> Confirm Wireless debugging is still ON in Android Developer options.
+   -> Check the latest IP:Port on the phone's Wireless debugging screen and run
+      "connect my phone at <IP>:<PORT>".
+
+4. Android says "ADB is not installed"
+   -> On macOS run:  brew install --cask android-platform-tools
+   -> Restart VS Code / GRAVIX-7 after installing.
+
+5. "wake my phone" didn't bypass the PIN/Face ID lock
+   -> By design for your security! GRAVIX-7 wakes the screen, and you unlock
+      your PIN, pattern, Face ID, or fingerprint directly on the phone.
+
+6. "You already have a device saved. Please set a unique name..."
+   -> Enter a unique name (like "Dad's Phone" or "Work Android") in the
+      Device Name box before clicking "+ Add Device".
+
+================================================================================
+  GRAVIX-7 — Permission-Gated Desktop & Device Copilot
+================================================================================
